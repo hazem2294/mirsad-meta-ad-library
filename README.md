@@ -1,69 +1,143 @@
 <div dir="rtl">
 
-# محمّل مكتبة الإعلانات
+<div align="center">
 
-إضافة متصفح مجانية لمكتبة إعلانات ميتا. بتنزّل صور وفيديوهات الإعلانات، وبتوريك كل إعلان شغال بقاله كام يوم، وإيه اتغيّر عند المنافس من آخر زيارة ليك.
+<img src="icons/icon128.png" width="84" alt="">
 
-تطوير **حازم** · [hazem2294.space](https://hazem2294.space/)
+# مِرصاد
 
-### [⬇️ نزّل آخر نسخة](https://github.com/hazem2294/meta-ad-library-downloader/releases/latest)
+### خلّي إعلانات منافسينك تحت عينك
 
-![شريط الإضافة تحت صفحة مكتبة الإعلانات](docs/bar.png)
+إضافة متصفح مجانية فوق مكتبة إعلانات ميتا.<br>
+بتقولك المنافس بيعلن بإيه، وبقاله قد إيه، وإيه اتغيّر عنده من آخر مرة.
 
-## بتعمل إيه
+**[⬇️ نزّل مِرصاد مجانًا](https://github.com/hazem2294/mirsad-meta-ad-library/releases/latest)** · [التسطيب](#التسطيب-في-دقيقتين) · [English](#english)
 
-- **تنزيل:** صور وفيديو أي إعلان بدوسة، أو كل الإعلانات اللي ظهرت في الصفحة مرة واحدة.
-- **مدة الإعلان:** على كل إعلان عدد أيام تشغيله. الأصفر معناه إنه شغال من 30 يوم أو أكتر.
-- **إيه اتغيّر:** من تاني زيارة لصفحة المعلن، بتشوف الإعلانات الجديدة، واللي وقفت، والأسعار والعروض اللي ظهرت.
-- **تحليل المعلن:** بدأ إعلاناته امتى، والأسعار المكتوبة، وبيبيع بإيه، والأفكار المتكررة، والإعلانات رايحة لأنهي لاندنج. دوس على أي سطر وتشوف إعلاناته.
-- **مقارنة المنافسين:** جدول واحد لكل المعلنين اللي فتحت صفحتهم.
-- **تصدير شيت:** ملف CSV يتفتح في Google Sheets أو Excel.
+كروم وإيدج · عربي بالكامل · من غير حساب ومن غير اشتراك
 
-![شريط الإضافة على كل إعلان](docs/ad.png)
+<img src="docs/bar.png" width="764" alt="شريط مِرصاد: عدد الإعلانات، اللي عدّى 30 يوم، تحليل، إيه اتغيّر، تصدير شيت، تنزيل الكل">
 
-## التسطيب (دقيقتين)
+<p dir="ltr" align="center"><img src="docs/dev.svg" width="18" height="18" align="absmiddle" alt=""> <a href="https://hazem2294.space/">hazem2294.space</a></p>
 
-الإضافة مش على Chrome Web Store، فبتتسطّب يدوي من الكمبيوتر:
+</div>
 
-1. افتح [صفحة آخر نسخة](https://github.com/hazem2294/meta-ad-library-downloader/releases/latest)، ونزّل ملف الـ zip اللي تحت **Assets**.
-2. فك الضغط، وحط الفولدر في مكان ثابت. لو نقلته أو مسحته بعد كده، الإضافة هتقف.
-3. افتح صفحة الإضافات:
+---
+
+## ليه مِرصاد؟
+
+مكتبة ميتا بتوريك الإعلانات وبس. الأسئلة المهمة بتفضل من غير إجابة:
+
+| عايز تعرف | مِرصاد بيوريك |
+|---|---|
+| أنهي إعلان المنافس مكمّل عليه؟ | عدد أيام التشغيل على كل إعلان، والأصفر عدّى 30 يوم |
+| عمل إيه من آخر مرة دخلت؟ | الجديد، واللي وقف، والأسعار والعروض اللي ظهرت |
+| بيبيع بكام وبأنهي عرض؟ | الأسعار والعروض المكتوبة، وكل واحد في كام إعلان |
+| بيكرر أنهي فكرة؟ | الإعلانات اللي بتبدأ بنفس الكلام، متجمعة سوا |
+| بيبعت الناس فين؟ | صفحات اللاندنج، وكل صفحة عليها كام إعلان |
+| مين أقوى من مين؟ | جدول واحد بكل المنافسين اللي تابعتهم |
+
+---
+
+## المميزات
+
+### 1. مدة كل إعلان قدامك
+
+<img src="docs/ad.png" width="417" alt="شريط فوق الإعلان: 184 يوم، تنزيل، اللاندنج، المعلن">
+
+- عدد الأيام مكتوب فوق كل إعلان، من غير ما تحسب تواريخ.
+- الأصفر معناه إعلان شغال وعدّى 30 يوم.
+- «اللي عدّى 30 يوم بس» بيبهّت الباقي، فعينك تروح للمهم.
+
+### 2. إيه اتغيّر من آخر زيارة
+
+<img src="docs/changes.png" width="640" alt="قايمة بالإعلانات الجديدة واللي ماظهرتش من آخر زيارة">
+
+- مِرصاد بيفتكر كل معلن فتحت صفحته.
+- لما ترجعله، بتلاقي إعلاناته الجديدة، واللي وقفت، واللاندنج الجديدة.
+- وكمان السعر أو العرض اللي ظهر لأول مرة، واللي اختفى.
+
+### 3. تحليل المعلن في شاشة واحدة
+
+<img src="docs/analysis.png" width="640" alt="لوحة التحليل: بداية الإعلانات، أعمارها، الأسعار، العروض، الأفكار، واللاندنج">
+
+- **بدأ إعلانات امتى:** تشوف امتى زوّد وامتى هدّى.
+- **شغالة من امتى:** الجديد قد إيه، والقديم قد إيه.
+- **الأسعار المكتوبة**، والسعر قبل الخصم لو كاتبه.
+- **بيبيع بإيه:** دفع عند الاستلام، شحن مجاني، خصم، هدية، ضمان، معاينة، تقسيط، وغيرهم.
+- **الأفكار** اللي بيكررها، و**اللاندنج** اللي بيبعت عليها.
+- دوس على أي سطر، والإعلانات بتاعته بس تنوّر في الصفحة.
+- ممكن تحسب التحليل كله على «عدّى 30 يوم بس».
+
+### 4. قارن كل منافسينك
+
+<img src="docs/compare.png" width="760" alt="جدول مقارنة بين المنافسين">
+
+- جدول بكل معلن تابعته: شغال كام، وعدّى 30 يوم كام، وأطول إعلان، وأسعاره، وعروضه.
+- دوس على اسمه تفتح صفحته في المكتبة.
+
+### 5. نزّل وصدّر
+
+- **تنزيل** صور وفيديو أي إعلان بدوسة.
+- **تنزيل الكل** لكل الإعلانات اللي ظهرت، أو للي اخترتها بس.
+- الملفات مترتبة في فولدر واحد، وعليها اسم المعلن ورقم الإعلان.
+- **تصدير شيت** فيه النص، والعنوان، والمدة، واللاندنج، ولينك الإعلان. بيتفتح في Google Sheets وExcel.
+
+### 6. ذاكرتك في أمان
+
+- «احفظ نسخة» بينزّل كل اللي اتسجّل في ملف، و«رجّع نسخة» بيرجّعه من غير ما يمسح الموجود.
+
+<sub>الأسماء والنصوص في الصور للتوضيح بس.</sub>
+
+---
+
+## التسطيب في دقيقتين
+
+من الكمبيوتر، ومن غير أي خبرة تقنية:
+
+1. افتح [صفحة التنزيل](https://github.com/hazem2294/mirsad-meta-ad-library/releases/latest)، ونزّل ملف الـ zip اللي تحت **Assets**.
+2. فك الضغط، وحط الفولدر في مكان ثابت. لو اتنقل أو اتمسح، الإضافة هتقف.
+3. انسخ العنوان ده في المتصفح:
    - كروم: `chrome://extensions`
    - إيدج: `edge://extensions`
 4. شغّل **Developer mode**.
 5. دوس **Load unpacked**، واختار الفولدر اللي فيه `manifest.json`.
-6. افتح [مكتبة الإعلانات](https://www.facebook.com/ads/library/)، ودوّر على أي معلن. الشريط هيظهر تحت.
 
-## بتستخدمها إزاي
+خلاص. افتح [مكتبة الإعلانات](https://www.facebook.com/ads/library/)، ودوّر على أي معلن، وهتلاقي مِرصاد تحت.
 
-1. افتح صفحة المعلن في المكتبة، وانزل فيها. الإضافة بتشوف الإعلانات اللي اتحمّلت قدامك بس.
-2. استخدم الأزرار اللي فوق كل إعلان، أو الشريط اللي تحت للكل.
-3. الملفات بتنزل في فولدر `MetaAdLibrary` جوه التنزيلات.
-4. ارجع لنفس المعلن بعد كام يوم، ودوس «إيه اتغيّر».
+## أول 3 دقايق معاه
 
-## التحديث
+1. افتح صفحة منافس، وانزل فيها لحد ما إعلاناته تتحمّل.
+2. دوس **تحليل**، وشوف «عدّى 30 يوم بس».
+3. نزّل الإعلانات اللي عجبتك.
+4. ارجعله بعد كام يوم، ودوس **إيه اتغيّر**.
 
-1. من أيقونة الإضافة، افتح «قارن المنافسين» ودوس «احفظ نسخة». كده ذاكرة المنافسين في أمان.
-2. حط ملفات النسخة الجديدة مكان القديمة في نفس الفولدر.
-3. دوس Reload على الإضافة. ماتدوسش Remove، لأنه بيمسح الذاكرة.
+---
 
-## الخصوصية
+## أسئلة قبل ما تنزّله
 
-- كل حاجة بتتحفظ على جهازك. مفيش سيرفر، والإضافة مابتبعتش داتا لأي حد.
-- بتشتغل على صفحات مكتبة الإعلانات بس.
-- صلاحية `downloads` لتنزيل الملفات، و`storage` لذاكرة المنافسين، والوصول لـ `fbcdn.net` و`fbsbx.com` لأن ميتا مخزّنة الصور والفيديوهات هناك.
+**بفلوس؟** لأ. مجاني، ومن غير حساب.
 
-## حدود معروفة
+**داتا المنافسين بتروح فين؟** بتفضل على جهازك. مفيش سيرفر، ومفيش حاجة بتتبعت لأي حد.
 
-- الأسعار والعروض بتتقري من نص الإعلان، مش من جوه الصورة أو الفيديو.
-- مدة التشغيل مش دليل لوحدها إن الإعلان كسبان.
-- فيسبوك بيغيّر صفحاته كل شوية. لو حاجة وقفت، [افتح Issue](https://github.com/hazem2294/meta-ad-library-downloader/issues).
-- حقوق الإعلانات لأصحابها. استخدمها للدراسة، وماتنشرش كرياتيف حد تاني على إنه بتاعك.
-- الإضافة مستقلة، ومش تابعة لشركة Meta.
+**بيعمل حاجة لوحده على فيسبوك؟** لأ. مابينزلش في الصفحة لوحده. بيقرا اللي اتحمّل قدامك بس.
 
-## الأصل
+**شغال على الموبايل؟** لأ، كمبيوتر بس.
 
-الإضافة مبنية على نسخة أقدم اسمها Meta Library Downloader 2.4.0، وصلتني من غير اسم صاحبها. لو إنت صاحبها، افتح Issue وهضيف اسمك.
+**بيقرا السعر من الصورة أو الفيديو؟** لأ، من نص الإعلان بس.
+
+**لو الإعلان عدّى 30 يوم يبقى كسبان؟** مش شرط. دي إشارة قوية تستاهل تبص عليها، مش دليل.
+
+**ليه محتاج صلاحيات؟** `downloads` عشان ينزّل الملفات، و`storage` عشان يفتكر المنافسين، والوصول لـ `fbcdn.net` و`fbsbx.com` لأن ميتا بتخزّن الميديا هناك.
+
+**أحدّثه إزاي؟** دوس «احفظ نسخة»، وحط الملفات الجديدة مكان القديمة، ودوس Reload من صفحة الإضافات. ماتدوسش Remove، لأنه بيمسح الذاكرة.
+
+**حاجة وقفت؟** فيسبوك بيغيّر صفحاته كل شوية. [ابعتلي هنا](https://github.com/hazem2294/mirsad-meta-ad-library/issues).
+
+---
+
+مِرصاد أخو [مِرسال](https://github.com/hazem2294/mirsal)، اللي بينقل الـ Saved من فيسبوك لملف على جهازك.
+
+<sub>الإعلانات حقوقها لأصحابها. ادرسها، وماتنشرهاش على إنها بتاعتك. مِرصاد مستقل ومش تابع لشركة Meta.</sub>
 
 </div>
 
@@ -71,18 +145,19 @@
 
 ## English
 
-**Meta Ad Library Downloader** is a free Chrome / Edge extension for the Facebook (Meta) Ad Library. Developed by **Hazem** · [hazem2294.space](https://hazem2294.space/). The interface is in Egyptian Arabic.
+**Mirsad** (Arabic for "lookout") is a free Chrome and Edge extension that sits on top of the Meta (Facebook) Ad Library and shows what your competitors run, for how long, and what changed. The interface is in Egyptian Arabic.
 
-- Download the images and videos of one ad, or of every ad loaded on the page.
-- See how many days each ad has been running. Yellow means active for 30+ days.
-- See what changed since your last visit to an advertiser: new ads, stopped ads, new prices and offers.
-- Analyze an advertiser: launch dates, written prices, offers, repeated ideas, landing pages.
-- Compare saved competitors in one table, and export ads to CSV.
+<p><img src="docs/dev.svg" width="18" height="18" align="absmiddle" alt=""> <a href="https://hazem2294.space/">hazem2294.space</a></p>
 
-**Install:** download the zip from the [latest release](https://github.com/hazem2294/meta-ad-library-downloader/releases/latest) → unzip it → open `chrome://extensions` or `edge://extensions` → enable **Developer mode** → **Load unpacked** → pick the folder with `manifest.json` → open the [Ad Library](https://www.facebook.com/ads/library/).
+- **Days running** on every ad. Yellow means active for 30+ days.
+- **What changed** since your last visit: new and stopped ads, new prices, offers and landing pages.
+- **Advertiser analysis:** launch dates, ad ages, written prices, offers, repeated ideas, landing pages. Click any line to see its ads.
+- **Compare** saved competitors in one table.
+- **Download** one ad or everything loaded, and **export** to CSV.
+- **Backup and restore** your saved competitors.
 
-**Privacy:** everything stays in your browser. No server, no tracking. It runs only on Ad Library pages.
+**Install:** download the zip from the [latest release](https://github.com/hazem2294/mirsad-meta-ad-library/releases/latest) and unzip it → open `chrome://extensions` or `edge://extensions` → enable **Developer mode** → **Load unpacked** → pick the folder with `manifest.json`.
 
-Built on an older extension, Meta Library Downloader 2.4.0, which came without an author name. If it is yours, open an issue and you will be credited.
+**Privacy:** everything stays in your browser. No server, no tracking, no automatic scrolling.
 
-Not affiliated with or endorsed by Meta.
+<sub>Not affiliated with Meta.</sub>

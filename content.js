@@ -125,6 +125,7 @@
     sheet: "M2.5 2.5h11v11h-11zM2.5 6.5h11M2.5 10h11M7 6.5v7",
     close: "M3.5 3.5l9 9M12.5 3.5l-9 9",
     back: "M10 3 5 8l5 5",
+    code: "M5 4.5 1.5 8 5 11.5M11 4.5 14.5 8 11 11.5M9.25 3 6.75 13",
     prev: "M4 10l4-4 4 4",
     next: "M4 6l4 4 4-4",
     changes: "M2.5 5.5h10M9.5 2.5l3 3-3 3M13.5 10.5h-10M6.5 7.5l-3 3 3 3",
@@ -1179,7 +1180,7 @@
     var bar = el("div", "mld-bar");
     bar.dir = "rtl";
     bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "محمّل مكتبة الإعلانات");
+    bar.setAttribute("aria-label", "مِرصاد");
     ui = { bar: bar };
 
     ui.sheet = el("div", "mld-sheet");
@@ -1270,10 +1271,13 @@
     strip.appendChild(ui.all);
     bar.appendChild(strip);
 
-    var by = el("a", "mld-by", "تطوير حازم · ");
+    var by = el("a", "mld-by");
     by.href = "https://hazem2294.space/";
     by.target = "_blank";
     by.rel = "noopener";
+    by.dir = "ltr";
+    by.setAttribute("aria-label", "موقع المطوّر hazem2294.space");
+    by.appendChild(icon("code"));
     by.appendChild(el("bdi", "", "hazem2294.space"));
     /* keep Facebook's own link handler away from it */
     by.addEventListener("click", function (event) {

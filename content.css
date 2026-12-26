@@ -742,14 +742,27 @@ div.mld-row:hover {
 
 /* Developer signature under the bar */
 .mld-bar .mld-by {
-  display: block;
-  padding: 4px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
   border-top: 1px solid var(--mld-ink);
   background: var(--mld-green-d);
   color: var(--mld-paper);
-  font-size: 12px;
-  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
   text-decoration: none;
+}
+
+.mld-bar .mld-by .mld-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .mld-bar .mld-by:hover bdi {

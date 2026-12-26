@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "محمّل مكتبة الإعلانات",
-  "version": "2.11.1",
-  "description": "بينزّل إعلانات مكتبة ميتا، ويوريك اللي شغال من 30 يوم أو أكتر، وإيه اتغيّر عند المعلن من آخر زيارة. تطوير حازم.",
+  "name": "مِرصاد · إعلانات منافسينك في مكتبة ميتا",
+  "version": "2.11.2",
+  "description": "بينزّل إعلانات مكتبة ميتا، ويوريك اللي شغال من 30 يوم أو أكتر، وإيه اتغيّر عند المعلن من آخر زيارة.",
   "homepage_url": "https://hazem2294.space/",
   "icons": {
     "16": "icons/icon16.png",
@@ -11,7 +11,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "محمّل مكتبة الإعلانات",
+    "default_title": "مِرصاد",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

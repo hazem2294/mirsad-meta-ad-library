@@ -219,5 +219,7 @@ header { background: var(--green); color: var(--paper); }
 #open-library { background: var(--green-d); color: var(--paper); }
 #open-library:hover { background: #07332a; }
 
-.by { color: var(--paper); font-size: 12px; text-underline-offset: 3px; }
+.by { display: inline-flex; align-items: center; gap: 6px; color: var(--paper); font-size: 12px; font-weight: 600; text-decoration: none; }
+.by svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.by:hover bdi { text-decoration: underline; text-underline-offset: 3px; }
 .by:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
