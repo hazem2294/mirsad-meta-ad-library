@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>المنافسين المحفوظين</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="compare.css" />
+  </head>
+  <body>
+    <header>
+      <h1>المنافسين المحفوظين</h1>
+      <button id="save" type="button">احفظ نسخة</button>
+      <button id="load" type="button">رجّع نسخة</button>
+      <input id="file" type="file" accept=".json,application/json" hidden />
+    </header>
+    <p id="status" role="status" hidden></p>
+    <main>
+      <p id="empty" hidden>لسه مفيش منافسين محفوظين. افتح صفحة معلن في مكتبة الإعلانات وانزل فيها شوية، وهيظهر هنا.</p>
+      <div id="scroller" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">المعلن</th>
+              <th scope="col">شغال</th>
+              <th scope="col">عدّى 30 يوم</th>
+              <th scope="col">أطول إعلان</th>
+              <th scope="col">الأسعار المكتوبة</th>
+              <th scope="col">بيبيع بإيه</th>
+              <th scope="col">آخر زيارة</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="note" hidden>الأرقام من الإعلانات اللي ظهرت قدامك في آخر زيارة، مش كل إعلانات المعلن. الرقم اللي جنب السعر أو العرض هو عدد الإعلانات الشغالة المكتوب فيها.</p>
+    </main>
+    <footer>
+      <p>الذاكرة محفوظة جوه المتصفح ده بس. «احفظ نسخة» بينزّلها ملف في فولدر MetaAdLibrary جوه التنزيلات. «رجّع نسخة» بيضيف اللي في الملف على الموجود، ومابيمسحش حاجة.</p>
+      <a class="by" href="https://hazem2294.space/" target="_blank" rel="noopener">تطوير حازم · <bdi>hazem2294.space</bdi></a>
+    </footer>
+    <script src="shared.js"></script>
+    <script src="insights.js"></script>
+    <script src="analysis.js"></script>
+    <script src="compare.js"></script>
+  </body>
+</html>

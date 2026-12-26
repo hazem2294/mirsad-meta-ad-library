@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>محمّل مكتبة الإعلانات</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" width="32" height="32" alt="" />
+      <div>
+        <h1>محمّل مكتبة الإعلانات</h1>
+        <a class="by" href="https://hazem2294.space/" target="_blank" rel="noopener">تطوير حازم · <bdi>hazem2294.space</bdi></a>
+      </div>
+    </header>
+    <button id="open-library" type="button" data-t="open">افتح مكتبة الإعلانات</button>
+    <button id="compare" type="button" data-t="compare">قارن المنافسين · نسخة احتياطية</button>
+    <main id="followed" hidden>
+      <h2 data-t="followed">معلنين فتحت صفحتهم</h2>
+      <ul id="advertisers"></ul>
+    </main>
+    <main>
+      <h2 data-t="recent">آخر التنزيلات</h2>
+      <ul id="recent"></ul>
+      <p id="empty" data-t="empty" hidden></p>
+    </main>
+    <footer>
+      <p><i></i><span data-t="legend">إعلان شغال من 30 يوم أو أكتر</span></p>
+      <p data-t="folder">الملفات بتنزل في فولدر MetaAdLibrary جوه التنزيلات</p>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

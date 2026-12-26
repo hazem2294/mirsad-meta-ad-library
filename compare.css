@@ -1,0 +1,98 @@
+/* Same ticket look as the bar. Yellow only means: active and past 30 days. */
+:root {
+  --ink: #1d1a14;
+  --ink-2: #5a5342;
+  --rule: #cdbb8e;
+  --shade: #d9d3c0;
+  --yellow: #f2c230;
+  --paper: #e6e2d6;
+  --green: #0f5c4a;
+  --green-d: #0a4538;
+  --red: #c8272d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 16px; }
+h1 { flex: 1 1 220px; margin: 0; font-size: 21px; }
+
+header button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+header button:hover { background: var(--shade); }
+#save { background: var(--green); color: #fff; }
+#save:hover { background: var(--green-d); }
+#save:disabled { border-color: var(--rule); background: var(--shade); color: var(--ink-2); cursor: default; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+#status { margin: 0 0 16px; padding: 10px 14px; background: var(--green); color: #fff; font-weight: 600; }
+#status[data-kind="err"] { background: var(--red); }
+#empty { padding: 28px 0; }
+
+#scroller { overflow-x: auto; border-block: 1px solid var(--ink); }
+table { width: 100%; min-width: 900px; border-collapse: collapse; }
+th, td { padding: 12px 10px; text-align: start; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); font-size: 13px; white-space: nowrap; }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+tbody th { min-width: 170px; font-weight: 400; }
+tbody th button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+tbody span, .date { color: var(--ink-2); }
+.num { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.num b { display: inline-block; min-width: 30px; padding: 0 6px; text-align: center; }
+.num b[data-long] { background: var(--yellow); }
+.date { white-space: nowrap; }
+ul { margin: 0; padding: 0; list-style: none; }
+li b { display: inline-block; color: var(--ink-2); font-weight: 600; }
+
+#note, footer { max-width: 75ch; color: var(--ink-2); }
+footer { margin-top: 20px; padding-top: 12px; border-top: 2px dotted var(--ink); }
+footer p { margin: 0; }
+
+html { background: var(--green); }
+body { background: none; }
+h1 { color: var(--paper); }
+header button { border-color: var(--paper); }
+#save { background: var(--paper); color: var(--ink); }
+#save:hover { background: var(--shade); }
+#load { background: none; color: var(--paper); }
+#load:hover { background: var(--green-d); }
+#status { background: var(--green-d); color: var(--paper); }
+#empty, #scroller { padding-inline: 12px; background: var(--paper); }
+#note, footer { color: var(--paper); }
+footer { border-color: var(--paper); }
+header button:focus-visible { outline-color: var(--paper); }
+
+.by { display: inline-block; margin-top: 10px; color: var(--paper); font-weight: 600; text-underline-offset: 3px; }
+.by:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }

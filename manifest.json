@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "محمّل مكتبة الإعلانات",
+  "version": "2.11.1",
+  "description": "بينزّل إعلانات مكتبة ميتا، ويوريك اللي شغال من 30 يوم أو أكتر، وإيه اتغيّر عند المعلن من آخر زيارة. تطوير حازم.",
+  "homepage_url": "https://hazem2294.space/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "محمّل مكتبة الإعلانات",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.fbcdn.net/*",
+    "*://*.fbsbx.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/ads/library*",
+        "https://web.facebook.com/ads/library*"
+      ],
+      "js": [
+        "shared.js",
+        "interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/ads/library*",
+        "https://web.facebook.com/ads/library*"
+      ],
+      "js": [
+        "shared.js",
+        "insights.js",
+        "analysis.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
