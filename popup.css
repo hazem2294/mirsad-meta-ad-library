@@ -149,6 +149,13 @@ li span {
   color: var(--ink-2);
 }
 
+#advertisers .forget[data-sure] {
+  width: auto;
+  padding-inline: 8px;
+  font-size: 12px;
+  color: #a8231a;
+}
+
 #advertisers .forget:hover {
   color: #a8231a;
 }

@@ -7,8 +7,16 @@ var MLDAnalysis = (function () {
   /* keepLines: same text and same length, but a run of spaces with a line break stays a "\n". */
   function plain(text, keepLines) {
     return String(text || "")
+      /* read before letters are folded: "LE" is a currency and the French "le" is not */
+      .replace(/د\s?\.\s?إ\.?/g, " aed")
+      .replace(/د\s?\.\s?أ\.?/g, " jod")
+      .replace(/(?<!\d\s?)\bL\.?E\b\.?(?=\s*[\d٠-٩])/g, "egp")
+      .replace(/\bSR\b\.?/g, "sar")
+      .replace(/\bMAD\b/g, "dmad")
+      .replace(/\bdhs\b\.?/gi, "aed")
       .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
       .replace(/٪/g, "%")
+      .replace(/(\d)٫(?=\d)/g, "$1.")
       .replace(/[\u064b-\u0652\u0640\u200b-\u200f\u202a-\u202e]/g, "")
       .replace(/[إأآ]/g, "ا")
       .replace(/ة/g, "ه")
@@ -20,6 +28,12 @@ var MLDAnalysis = (function () {
 
   var CURRENCIES = [
     ["جنيه", "جنيهات|جنيها|جنيه|ج\\.م\\.?|ج|egp|l\\.?e\\.?"],
+    ["ريال قطري", "ريال قطري|ر\\.ق\\.?|qar"],
+    ["ريال عماني", "ريال عماني|ر\\.ع\\.?|omr"],
+    ["دينار عراقي", "دينار عراقي|د\\.ع\\.?|iqd"],
+    ["دينار بحريني", "دينار بحريني|د\\.ب\\.?|bhd"],
+    ["دينار أردني", "دينار اردني|jod"],
+    ["درهم مغربي", "درهم مغربي|dmad"],
     ["ريال", "ريال|ر\\.س\\.?|sar"],
     ["درهم", "درهم|aed"],
     ["دينار", "دينار|د\\.ك\\.?|kwd"],
@@ -34,8 +48,12 @@ var MLDAnalysis = (function () {
   /* these numbers are thresholds, savings or per-piece talk, not the asking price */
   var NOT_PRICE = /(اقل من|اكتر من|اكثر من|فوق|وفر|توفير|توفر|خصم|لحد|حتي|هدف|under|over|save|off|up to)\s*(ب|بـ)?\s*$/;
 
+  /* "why spend 1000 pounds on an outing": the cost of something else */
+  var SPEND = /(^|[^\u0621-\u064a])(ه|هت|ب|بت|ت|ي|ن|ا|هن|بن|بي|هي)?صرف(ت|تي|تو|توا|نا|و|وا|ي)?\s*(حوالي |اكتر من )?$/;
+  var SPENT_ON = /^\s*(علي|في|كل)(?![\u0621-\u064a])/;
+
   /* "shipping by area: 65 for Cairo, 80 elsewhere" is a delivery fee */
-  var DELIVERY = /(شحن|توصيل|shipping|delivery)(?!\s*(مجان|ببلاش))[^.!|\n✅✔🔹]{0,60}$/;
+  var DELIVERY = /(شحن|توصيل|shipping|delivery)(?!\s*(ال)?(مجان|ببلاش))[^.!|\n✅✔🔹]{0,60}$/;
   var SHIPPING_WORD = /شحن|توصيل|shipping|delivery/;
   /* a line that talks about the product is not part of the delivery talk above it */
   var PRODUCT_LINE = /سعر(?!\s*(ال)?(شحن|توصيل))|قطعه|قطعتين|قطع|علبه|عبوه|العرض|price/;
@@ -49,6 +67,8 @@ var MLDAnalysis = (function () {
     if (!DELIVERY.test(before.replace(/\n/g, " "))) return false;
     var lines = before.split("\n");
     var line = lines.pop();
+    /* "delivery everywhere, price 350": the price is named after the delivery talk */
+    if (/سعر(?!\s*(ال)?(شحن|توصيل))|\bprice\b/.test(line.split(SHIPPING_WORD).pop()) && SHIPPING_WORD.test(line)) return false;
     if (!lines.length || DELIVERY.test(line)) return true;
     if (PRODUCT_LINE.test(line)) return false;
     var header = lines.filter(function (item) { return SHIPPING_WORD.test(item); }).pop() || "";
@@ -56,11 +76,17 @@ var MLDAnalysis = (function () {
   }
 
   function askingPrice(before, after) {
-    return !NOT_PRICE.test(before.replace(/\n/g, " ")) && !deliveryFee(before, after);
+    var said = before.replace(/\n/g, " ");
+    if (SPEND.test(said) && SPENT_ON.test(after)) return false;
+    return !NOT_PRICE.test(said) && !deliveryFee(before, after);
   }
 
   /* "shipping 50 instead of 100": the delivery word sits right on the number */
   var FEE_PAIR = /(شحن|توصيل|shipping|delivery)\s*(لل?\S+\s*)?(ب|بـ|بقي|بس|فقط|[:=\-])?\s*$/;
+
+  /* "350 instead of 600" with no currency: a price only when it is a discount and the phrase ends there */
+  var BARE_PAIR = new RegExp("(^|[^\\d.])" + NUM + "\\s*(?:فقط |بس )?بدل(?:ا)?(?: من)?\\s*" + NUM + "(?=[ \\t]*(?:$|[\\n|!،,✅✔🔹🔥+)–-]|\\.(?!\\d)|(?:فقط|بس)(?![\\u0621-\\u064a])))", "g");
+  var NO_CURRENCY = "(العملة مش مكتوبة)";
 
   function currencyOf(text) {
     for (var i = 0; i < CURRENCIES.length; i++) {
@@ -76,7 +102,10 @@ var MLDAnalysis = (function () {
     /* Iraqi and Algerian ads write ten thousand as 10.000: there the dot is not a decimal */
     var dotIsThousands = /عراق|بغداد|جزاير|جزائر/.test(body);
     var add = function (raw, currency, old) {
-      if (/\.\d{3}$/.test(raw) && (currency !== "دينار" || dotIsThousands)) return;
+      if (/\.\d{3}$/.test(raw)) {
+        if (currency === "دينار عراقي" || (currency === "دينار" && dotIsThousands)) raw = raw.replace(".", "");
+        else if (!/^(دينار|ريال عماني)/.test(currency)) return;
+      }
       var value = Number(raw);
       if (!value || out.some(function (p) { return p.value === value && p.currency === currency; })) return;
       out.push({ value: value, currency: currency, old: Number(old) || 0 });
@@ -100,16 +129,27 @@ var MLDAnalysis = (function () {
       if (askingPrice(lines.slice(0, match.index + match[1].length), lines.slice(after.lastIndex))) add(match[2], currencyOf(match[3]));
     }
     /* a code must not be the tail of a word: "amateur 10" is not 10 euro */
-    var before = new RegExp("(\\$|€|£|(?<![a-z])(?:egp|sar|aed|kwd|usd|eur|gbp))\\s*" + NUM, "g");
+    var before = new RegExp("(\\$|€|£|(?<![a-z]|\\d\\s?)(?:egp|sar|aed|kwd|usd|eur|gbp|qar|omr|bhd|iqd|jod|dmad)|(?<![\\u0621-\\u064a]|\\d\\s?)(?:ر\\.[سقع]|ج\\.م|د\\.[كبع])\\.?)\\s*" + NUM, "g");
     while ((match = before.exec(body))) {
       if (askingPrice(lines.slice(0, match.index), lines.slice(before.lastIndex))) add(match[2], currencyOf(match[1]));
     }
+    /* the currency is the one the rest of the copy uses; with two of them there is no telling which */
+    var used = out.map(function (p) { return p.currency; }).filter(function (name, at, all) { return all.indexOf(name) === at; });
+    var whole = plain(text, true);
+    while (used.length < 2 && (match = BARE_PAIR.exec(whole))) {
+      var value = Number(match[2]);
+      var start = match.index + match[1].length;
+      if (value < 10 || value >= Number(match[3]) || out.some(function (p) { return p.value === value; })) continue;
+      if (/\.\d{3}$/.test(match[2]) || !askingPrice(whole.slice(0, start), whole.slice(BARE_PAIR.lastIndex))) continue;
+      add(match[2], used[0] || NO_CURRENCY, match[3]);
+    }
+    BARE_PAIR.lastIndex = 0;
     return out;
   }
 
   var OFFERS = [
-    ["cod", /(ال)?دفع\s*(كاش|نقدي|نقدا)?\s*(عند|بعد)\s*(ال)?(استلام|توصيل)|cash on delivery/],
-    ["freeShip", /(شحن|توصيل)\s*(مجان|ببلاش)|free (shipping|delivery)/],
+    ["cod", /(ال)?دفع\s*(كاش|نقدي|نقدا)?\s*(عند|بعد|وقت)\s*(ال)?(استلام|توصيل)|ادفع لما تستلم|cash on delivery/],
+    ["freeShip", /(شحن|توصيل)\s*((ال)?مجان|ببلاش|فري(?![\u0621-\u064a])|علينا(?![\u0621-\u064a]))|free (shipping|delivery)/],
     ["shipExtra", /مصاريف (ال)?شحن|شحن حسب|\+\s*(ال)?شحن/],
     ["discount", /خصم|خصومات|تخفيض|discount|\d\s*% off|\bsale\b/],
     ["was", /\d\s*(\S{1,6}\s*)?(فقط |بس )?بدل(ا)?( من)?\s*\d/],
@@ -125,6 +165,9 @@ var MLDAnalysis = (function () {
   /* "without inspection", "there is no return": the words are there, the offer is not.
      Only a negation right before the phrase; "X nor Y" carries it to the second one. */
   var NEGATED = /(?:(?:^|[^\u0621-\u064a])و?(?:بدون|من غير|بلا|لا\s*يوجد|مفيش|ما\s?فيش|ليس هناك|لا(?=\s*(?:ال)?(?:استرجاع|استبدال|ارجاع)))\s*(?:اي\s+)?(?:(?:ال)?(?:استرجاع|استبدال|ارجاع|معاينه)\s*(?:ولا|او|و)\s*)?(?:ال)?|\b(?:no|without)\s+)$/;
+  /* "no returns", "no exchange and no returns": a bare "no" counts only before these words */
+  var NO_RETURNS = /(?:^|[^\u0621-\u064a])و?لا\s*(?:ال)?$/;
+  var RETURNS_WORD = /^(?:استرجاع|استبدال|ارجاع)/;
   /* "there is no discount like this" praises the discount */
   var PRAISE = /^\S*\s*(زي |كده|احسن|اقوي|اكبر|بالشكل)/;
 
@@ -132,7 +175,9 @@ var MLDAnalysis = (function () {
     var every = new RegExp(pattern.source, "g");
     var match;
     while ((match = every.exec(body))) {
-      if (!NEGATED.test(body.slice(0, match.index)) || PRAISE.test(body.slice(every.lastIndex))) return true;
+      var before = body.slice(0, match.index);
+      if (RETURNS_WORD.test(match[0]) && NO_RETURNS.test(before)) continue;
+      if (!NEGATED.test(before) || PRAISE.test(body.slice(every.lastIndex))) return true;
     }
     return false;
   }
@@ -165,8 +210,38 @@ var MLDAnalysis = (function () {
     if (known && known.copy === copy) return known;
     var facts = { copy: copy, prices: pricesOf(copy), offers: offersOf(copy) };
     facts.priceKeys = facts.prices.map(priceKey);
+    facts.quotes = facts.priceKeys.slice(0, 4).map(function (key) { return quoteOf(copy, key); });
     if (ad.id) read[ad.id] = facts;
     return facts;
+  }
+
+  /*
+   * The advertiser's own words around a price, copied and never explained: "the piece for 54"
+   * is a share of a box in one ad and the whole product in the next. Only the reader can tell.
+   */
+  var AROUND = 8;
+  function quoteOf(text, key) {
+    var value = parseFloat(key);
+    var has = function (part) {
+      return (plain(part).match(/\d+(?:\.\d+)?/g) || []).some(function (n) { return Number(n) === value || Number(n.replace(".", "")) === value; });
+    };
+    var reads = function (part) { return pricesOf(part).some(function (p) { return p.value === value; }); };
+    var lines = String(text || "").split("\n").filter(has);
+    var line = lines.filter(reads)[0] || lines[0];
+    if (!line) return "";
+    var parts = line.trim().split(/\s+/);
+    var spots = parts.map(function (part, at) { return has(part) ? at : -1; }).filter(function (at) { return at !== -1; });
+    if (!spots.length) return "";
+    var near = function (at) { return parts.slice(Math.max(0, at - 1), at + 4).join(" "); };
+    var spot = spots.filter(function (at) { return reads(near(at)); })[0];
+    if (spot === undefined) spot = spots[0];
+    var from = Math.max(0, spot - AROUND), to = Math.min(parts.length, spot + AROUND);
+    var cut = function () { return (from ? "… " : "") + parts.slice(from, to).join(" ") + (to < parts.length ? " …" : ""); };
+    while (cut().length > 80 && to - from > 1) {
+      if (spot - from >= to - 1 - spot) from += 1;
+      else to -= 1;
+    }
+    return cut().slice(0, 80);
   }
 
   function priceKey(price) {
@@ -257,6 +332,15 @@ var MLDAnalysis = (function () {
     return { list: list, without: without };
   }
 
+  /* how many of the ads behind a price or an offer are still running, and for how long */
+  function hold(item, ad) {
+    item.ads += 1;
+    if (ad.status !== "Active") return;
+    item.active += 1;
+    if (ad.days >= 30) item.long += 1;
+    item.longest = Math.max(item.longest, ad.days || 0);
+  }
+
   function tally(ads) {
     var prices = {};
     var offers = {};
@@ -264,24 +348,31 @@ var MLDAnalysis = (function () {
       var facts = factsOf(ad);
       facts.prices.forEach(function (price) {
         var key = priceKey(price);
-        var item = prices[key] || (prices[key] = { key: key, value: price.value, currency: price.currency, old: 0, ads: 0 });
-        item.ads += 1;
+        var item = prices[key] || (prices[key] = { key: key, value: price.value, currency: price.currency, old: 0, ads: 0, active: 0, long: 0, longest: 0 });
+        hold(item, ad);
         item.old = item.old || price.old;
       });
-      facts.offers.forEach(function (name) { offers[name] = (offers[name] || 0) + 1; });
+      facts.offers.forEach(function (name) {
+        hold(offers[name] || (offers[name] = { name: name, ads: 0, active: 0, long: 0, longest: 0 }), ad);
+      });
     });
     return {
-      prices: Object.keys(prices).map(function (key) { return prices[key]; }).sort(function (a, b) { return b.ads - a.ads || a.value - b.value; }),
-      offers: Object.keys(offers).map(function (name) { return { name: name, ads: offers[name] }; }).sort(function (a, b) { return b.ads - a.ads; }),
+      prices: Object.keys(prices).map(function (key) { return prices[key]; }).sort(function (a, b) { return b.long - a.long || b.ads - a.ads || a.value - b.value; }),
+      offers: Object.keys(offers).map(function (name) { return offers[name]; }).sort(function (a, b) { return b.long - a.long || b.ads - a.ads; }),
     };
   }
 
+  function formatOf(ad) {
+    var media = ad.media || [];
+    if (media.some(function (item) { return item.kind === "video"; })) return "video";
+    return media.length ? "image" : "";
+  }
+
   function formats(ads) {
-    var out = { video: 0, image: 0 };
+    var none = function (name) { return { name: name, ads: 0, active: 0, long: 0, longest: 0 }; };
+    var out = { video: none("video"), image: none("image") };
     ads.forEach(function (ad) {
-      var media = ad.media || [];
-      if (media.some(function (item) { return item.kind === "video"; })) out.video += 1;
-      else if (media.length) out.image += 1;
+      if (formatOf(ad)) hold(out[formatOf(ad)], ad);
     });
     return out;
   }
@@ -291,7 +382,7 @@ var MLDAnalysis = (function () {
     return { total: ads.length, launches: launches(ads), ages: ages(ads), ideas: ideas(ads), prices: sums.prices, offers: sums.offers, formats: formats(ads) };
   }
 
-  return { OFFER_NAMES: OFFER_NAMES, pricesOf: pricesOf, offersOf: offersOf, launches: launches, ideas: ideas, analyze: analyze, factsOf: factsOf, startedBetween: startedBetween, ageOf: ageOf, ideaKey: ideaKey };
+  return { OFFER_NAMES: OFFER_NAMES, pricesOf: pricesOf, offersOf: offersOf, launches: launches, ideas: ideas, analyze: analyze, factsOf: factsOf, quoteOf: quoteOf, startedBetween: startedBetween, ageOf: ageOf, ideaKey: ideaKey, formatOf: formatOf };
 })();
 
 if (typeof module !== "undefined" && module.exports) {

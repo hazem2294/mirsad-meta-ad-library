@@ -28,7 +28,7 @@
     longActive: "شغالة من 30 يوم أو أكتر",
     formats: "فيديو / صورة / الاتنين",
     longest: "أطول إعلان مدة",
-    pageAds: "كل إعلانات الصفحة",
+    pageAds: "افتح صفحته وحلّلها",
     saved: "بدأ تنزيل {n} ملف",
     bulkDone: "بدأ تنزيل {ok} من {n} إعلان",
     progress: "بينزّل {i} من {n}",
@@ -36,6 +36,7 @@
     noMedia: "مفيش صورة أو فيديو ينفع يتنزّل في الإعلان ده",
     noAds: "لسه مفيش إعلانات. انزل في الصفحة شوية وجرّب تاني",
     noLanding: "الإعلان ده مالوش لينك لاندنج",
+    filesFailed: "{n} ملف مانزلش من {total}. حدّث الصفحة وجرّب تاني",
     failed: "التنزيل مانفعش. حدّث الصفحة وجرّب تاني",
     csv: "ملف CSV نزل. في الشيت اللي اتفتح: File ثم Import",
     reload: "الإضافة اتحدّثت. اعمل refresh للصفحة",
@@ -75,6 +76,8 @@
     longestDays: "أطولهم {n} يوم",
     video: "فيديو",
     image: "صورة",
+    formatTitle: "فيديو ولا صورة",
+    chooseAdvertiser: "التحليل و«إيه اتغيّر» بيشتغلوا على معلن واحد. اختار معلن، وبعدها دوس «افتح صفحته وحلّلها».",
     tapHint: "دوس على أي سطر عشان تشوف إعلاناته في الصفحة.",
     pickCount: "{n} إعلان",
     pickAt: "{i} من {n}",
@@ -87,10 +90,10 @@
     compare: "قارن بالمنافسين",
     newPrices: "أسعار ظهرت جديد",
     newOffers: "عروض ظهرت جديد",
-    newWordingNote: "مكتوبة في الإعلانات الجديدة، ومش في أي إعلان أقدم شفته.",
+    newWordingNote: "مكتوبة في إعلانات جديدة أو اتعدّلت، ومش في أي إعلان أقدم شفته.",
     gonePrices: "أسعار اختفت من الإعلانات الشغالة",
     goneOffers: "عروض اختفت من الإعلانات الشغالة",
-    inFresh: "في {n} إعلان جديد",
+    inFresh: "في {n} إعلان",
     wasIn: "كان في {n} إعلان",
     wordingStarts: "الأسعار والعروض بدأت تتسجّل من الزيارة دي. من الزيارة الجاية هتلاقي هنا اللي اتغيّر فيها.",
     otherFilters: "الفلاتر مختلفة عن آخر زيارة، فمش هنقدر نقول إيه اللي ماظهرش.",
@@ -102,6 +105,23 @@
     messenger: "ماسنجر",
     noText: "إعلان من غير نص",
     gone: "غالبًا وقفت",
+    unlisted: "ماظهرتش في القايمة",
+    unlistedNote: "كانت شغالة المرة اللي فاتت. القايمة خلصت على {n} من {count} إعلان، فممكن تكون وقفت، أو من اللي ميتا ماعرضتهمش.",
+    unreadable: "مش قادرين نقرا إعلانات الصفحة دي، فمش هنقول إن حاجة وقفت. حدّث الصفحة وجرّب تاني.",
+    edited: "إعلانات اتعدّلت",
+    editedNote: "نفس الإعلان، بس اتغيّر فيه السعر أو العرض أو اللاندنج.",
+    priceWas: "السعر كان {a}، وبقى {b}",
+    priceNew: "سعر اتكتب: {b}",
+    priceGone: "سعر اتشال: {a}",
+    offerNew: "عرض جديد: {b}",
+    offerGone: "عرض اتشال: {a}",
+    landingChanged: "اللاندنج اتغيّرت",
+    reached30: "وصلت لـ 30 يوم من آخر زيارة",
+    reached30Note: "كانت أقل من 30 يوم المرة اللي فاتت، ولسه شغالة.",
+    holdActive: "شغال {n}",
+    holdLong: "عدّى 30 يوم {n}",
+    holdLongest: "أطولهم {n} يوم",
+    holdNone: "مفيش شغال",
     goneNote: "كانت شغالة المرة اللي فاتت، ومش موجودة دلوقتي مع إن القايمة اتحمّلت كلها.",
     modeLabel: "التحليل على أنهي إعلانات",
     modeAll: "كل الإعلانات",
@@ -125,7 +145,6 @@
     sheet: "M2.5 2.5h11v11h-11zM2.5 6.5h11M2.5 10h11M7 6.5v7",
     close: "M3.5 3.5l9 9M12.5 3.5l-9 9",
     back: "M10 3 5 8l5 5",
-    code: "M5 4.5 1.5 8 5 11.5M11 4.5 14.5 8 11 11.5M9.25 3 6.75 13",
     prev: "M4 10l4-4 4 4",
     next: "M4 6l4 4 4-4",
     changes: "M2.5 5.5h10M9.5 2.5l3 3-3 3M13.5 10.5h-10M6.5 7.5l-3 3 3 3",
@@ -136,7 +155,9 @@
   /* every ad Meta sent for this search, including ones folded under another card */
   var sentIds = {};
   /* Meta's own result list: how many ads came, the total, and whether more is to come */
-  var results = { ads: 0, seen: {}, count: 0, more: null };
+  var results = noResults();
+  /* when each ad last arrived from Meta or was read from its card */
+  var seenAt = {};
   var toolbars = {};
   var rootByText = new WeakMap();
   var staleRoots = new WeakSet();
@@ -147,6 +168,7 @@
   var ui = null;
   var memory = null;
   var memoryFor = "";
+  var memorySearch = "";
   var diff = null;
   var freshIds = {};
   var saveTimer = null;
@@ -154,6 +176,11 @@
   var saving = Promise.resolve();
   /* the ads behind one line of the analysis: {label, test, ids, at} */
   var pick = null;
+
+  /* counted: Meta gave a total. unread: it sent results we could not read. */
+  function noResults() {
+    return { ads: 0, seen: {}, count: 0, more: null, counted: false, unread: false };
+  }
 
   function t(key, values) {
     var text = STRINGS[key] || key;
@@ -236,6 +263,7 @@
   function remember(ad) {
     if (!ad || !ad.id) return;
     adsById[ad.id] = MLD.mergeAd(adsById[ad.id], ad);
+    seenAt[ad.id] = Date.now();
   }
 
   function rememberSent(ad) {
@@ -250,12 +278,18 @@
       results.seen[id] = true;
       results.ads += 1;
     });
+    if (search.counted !== false) results.counted = true;
+    if (search.unread) results.unread = true;
     if (search.count) results.count = search.count;
     if (search.more !== null) results.more = search.more;
   }
 
   function allLoaded() {
-    return MLDInsights.listComplete(results.ads, results.count, results.more);
+    return results.counted && !results.unread && MLDInsights.listComplete(results.ads, results.count, results.more);
+  }
+
+  function everyAdArrived() {
+    return allLoaded() && MLDInsights.listExact(results.ads, results.count, results.more);
   }
 
   function memoryAds(shown) {
@@ -441,6 +475,7 @@
   async function downloadAd(ad) {
     var media = mediaOf(ad);
     if (!media.length) return { ok: false, empty: true };
+    var ids = [];
     for (var i = 0; i < media.length; i++) {
       var result = await send({
         type: "mld-download",
@@ -450,15 +485,30 @@
         adId: ad.id,
         kind: media[i].kind,
       });
-      if (!result.ok) return result;
+      if (!result.ok) return Object.assign({ ids: ids }, result);
+      ids.push(result.downloadId);
     }
-    return { ok: true, count: media.length };
+    return { ok: true, count: media.length, ids: ids };
+  }
+
+  /* "Started" is not "saved": wait for the files and speak up only when some did not make it. */
+  async function watchFiles(ids) {
+    if (!ids.length) return;
+    for (var i = 0; i < 90; i++) {
+      await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+      var state = await send({ type: "mld-check", ids: ids });
+      if (!state.ok) return;
+      if (state.running && i < 89) continue;
+      if (state.failed) toast(t("filesFailed", { n: state.failed, total: ids.length }), "err");
+      return;
+    }
   }
 
   async function downloadOne(id, button) {
     button.disabled = true;
     var result = await downloadAd(adsById[id]);
     button.disabled = false;
+    watchFiles(result.ids || []);
     if (result.ok) toast(t("saved", { n: result.count }));
     else if (result.empty) toast(t("noMedia"), "err");
     else fail(result);
@@ -484,21 +534,24 @@
       return mediaOf(ad).length;
     });
     if (!ads.length) {
-      toast(t("noAds"), "err");
+      toast(t(list.length ? "noMedia" : "noAds"), "err");
       return;
     }
+    var files = [];
     busy = true;
     var ok = 0;
     var last = null;
     setProgress(0, ads.length);
     for (var i = 0; i < ads.length; i++) {
       last = await downloadAd(ads[i]);
+      files = files.concat(last.ids || []);
       if (last.ok) ok += 1;
       else if (last.stale) break;
       setProgress(i + 1, ads.length);
     }
     busy = false;
     setProgress(0, 0);
+    watchFiles(files);
     if (ok) toast(t("bulkDone", { ok: ok, n: ads.length }));
     else fail(last);
   }
@@ -508,7 +561,7 @@
       toast(t("noAds"), "err");
       return;
     }
-    var result = await send({ type: "mld-csv", csv: MLD.adsToCsv(ads), filename: "ad-library-export.csv" });
+    var result = await send({ type: "mld-csv", csv: MLD.adsToCsv(ads), filename: MLD.csvName(ads, Date.now()) });
     if (!result.ok) {
       fail(result);
       return;
@@ -542,13 +595,14 @@
       clearTimeout(saveTimer);
       saveMemory();
     }
+    var renamed = Boolean(memoryFor) && MLDInsights.sameSearch(memorySearch, location.search);
     memoryFor = target;
+    memorySearch = location.search;
     memory = null;
     diff = null;
     freshIds = {};
     ui.changes.hidden = !target;
     /* on one advertiser's page the analysis replaces a list of one */
-    ui.analysis.hidden = !target;
     ui.advertisers.hidden = Boolean(target);
     setText(ui.changeCount, "");
     if (!target) return;
@@ -557,7 +611,7 @@
       try {
         chrome.storage.local.get(memoryKey(where.pageId), function (stored) {
           if (chrome.runtime.lastError || memoryFor !== target) return;
-          memory = MLDInsights.openVisit(stored[memoryKey(where.pageId)], where.pageId, where.filters, Date.now());
+          memory = MLDInsights.openVisit(stored[memoryKey(where.pageId)], where.pageId, where.filters, Date.now(), renamed);
           scan();
         });
       } catch (e) {
@@ -572,14 +626,19 @@
     /* No ads on the page: wait until Facebook has answered. A total above zero with an
        empty list means the ads are being withheld, not that they stopped. */
     if (!ads.length && (results.more === null || results.ads)) return;
-    var withheld = !ads.length && (results.count > 0 || results.more);
-    MLDInsights.record(memory, ads, Date.now(), MLDAnalysis.factsOf);
+    var unreadable = !ads.length && (results.unread || !results.counted);
+    var withheld = !ads.length && !unreadable && (results.count > 0 || results.more);
+    MLDInsights.record(memory, ads, Date.now(), MLDAnalysis.factsOf, seenAt);
     memory.cur.count = results.count;
-    memory.cur.all = allLoaded();
-    if (!ads.length && !withheld) memory.cur.empty = true;
-    diff = MLDInsights.changes(memory);
+    /* part: a new visit began in a tab that was already open, so its list is older than the visit */
+    memory.cur.all = allLoaded() && !memory.cur.part;
+    if (!ads.length && !withheld && !unreadable) memory.cur.empty = true;
+    diff = MLDInsights.changes(memory, MLD.daysRunning);
+    diff.unreadable = unreadable;
+    if (unreadable) diff.missing = [];
     diff.withheld = withheld ? results.count || "" : null;
-    diff.complete = diff.sameFilters && allLoaded();
+    diff.complete = diff.sameFilters && everyAdArrived() && !memory.cur.part;
+    diff.ended = !diff.complete && allLoaded() && !memory.cur.part;
     freshIds = {};
     diff.fresh.forEach(function (row) {
       freshIds[row.id] = true;
@@ -591,7 +650,7 @@
       updateToolbar(bar, adsById[id]);
       dimCard(entry.root, adsById[id]);
     });
-    var count = diff.fresh.length + diff.stopped.length + (diff.complete ? diff.missing.length : 0);
+    var count = diff.fresh.length + diff.stopped.length + diff.edited.length + diff.reached30.length + (diff.complete ? diff.missing.length : 0);
     setText(ui.changeCount, count ? String(count) : "");
     if (ui.view === "changes") showChanges(true);
     if (!saveTimer) saveTimer = setTimeout(saveMemory, 1200);
@@ -602,20 +661,15 @@
     return saving;
   }
 
+  /* The worker adds this to what is stored, so another tab on the same advertiser loses nothing. */
   function writeMemory(done) {
     saveTimer = null;
     if (!memory) return done();
-    var patch = {};
-    patch[memoryKey(memory.id)] = memory;
-    try {
-      chrome.storage.local.set(patch, function () {
-        if (chrome.runtime.lastError) console.warn("MLD memory not saved:", chrome.runtime.lastError.message);
-        done();
-      });
-    } catch (e) {
-      /* extension reloaded under an open tab; the next page load saves again */
+    send({ type: "mld-save", memory: memory }).then(function (result) {
+      /* stale: the extension was reloaded under an open tab; the next page load saves again */
+      if (!result.ok && !result.stale) console.warn("MLD memory not saved:", result.error);
       done();
-    }
+    });
   }
 
   /* ---------- Strip on each ad ---------- */
@@ -781,6 +835,7 @@
       return;
     }
     openSheet(t("advertisers"), false);
+    ui.sheet.appendChild(el("p", "mld-note mld-note-big", t("chooseAdvertiser")));
     groups.forEach(function (group) {
       var row = el("button", "mld-row");
       row.type = "button";
@@ -841,7 +896,7 @@
     );
     foot.appendChild(
       cell(t("pageAds"), "landing", function () {
-        window.open(MLD.pageAdsUrl(group.pageId, group.pageName), "_blank", "noopener");
+        window.open(MLD.pageAdsUrl(group.pageId, group.pageName, location.search), "_blank", "noopener");
       })
     );
     ui.sheet.appendChild(foot);
@@ -948,7 +1003,13 @@
     });
   }
 
-  function addBar(box, label, value, max, long, test) {
+  function holdText(item) {
+    if (!item.active) return t("holdNone");
+    var parts = analysisLong ? [] : [t("holdActive", { n: item.active }), item.long ? t("holdLong", { n: item.long }) : ""];
+    return parts.concat(item.longest ? t("holdLongest", { n: item.longest }) : "").filter(Boolean).join(" · ");
+  }
+
+  function addBar(box, label, value, max, long, test, detail) {
     var row = el(test && value ? "button" : "div", "mld-meter");
     if (test && value) {
       row.type = "button";
@@ -960,6 +1021,7 @@
     fill.style.width = (max ? (value / max) * 100 : 0) + "%";
     if (long) fill.dataset.long = "1";
     row.appendChild(el("b", "", String(value)));
+    if (detail) row.appendChild(el("small", "", detail));
     box.appendChild(row);
   }
 
@@ -972,7 +1034,7 @@
     var used = analysisLong ? ads.filter(function (ad) { return ad.isWinner; }) : ads;
     var shape = ads.length + "|" + used.length + "|" + results.count + "|" + allLoaded();
     if (refresh && shape === ui.shape) return;
-    if (!ads.length && !(diff && diff.withheld !== null)) {
+    if (!ads.length && !(diff && (diff.withheld !== null || diff.unreadable))) {
       toast(t("noAds"), "err");
       return;
     }
@@ -980,7 +1042,7 @@
     openSheet((memory && memory.name) || t("analysis"), false, "analysis");
     ui.shape = shape;
     if (!ads.length) {
-      ui.sheet.appendChild(el("p", "mld-note mld-note-big", t("withheld", { count: diff.withheld })));
+      ui.sheet.appendChild(el("p", "mld-note mld-note-big", nothingText()));
       return;
     }
     addModeSwitch();
@@ -1015,18 +1077,22 @@
     addBar(box, t("mid"), a.ages.mid, top, false, aged("mid"));
     addBar(box, t("longAge"), a.ages.long, top, true, aged("long"));
     if (a.ages.stopped) addBar(box, t("stoppedAds"), a.ages.stopped, top, false, aged("stopped"));
-    note(box, t("video") + ": " + a.formats.video + " · " + t("image") + ": " + a.formats.image);
+
+    box = panel(t("formatTitle"), null, true);
+    ["video", "image"].forEach(function (name) {
+      addBar(box, t(name), a.formats[name].ads, a.total, false, function (ad) { return MLDAnalysis.formatOf(ad) === name; }, a.formats[name].ads ? holdText(a.formats[name]) : "");
+    });
 
     box = panel(t("prices"));
     a.prices.slice(0, 6).forEach(function (price) {
-      addBar(box, price.value + " " + price.currency + (price.old ? " " + t("was", { n: price.old }) : ""), price.ads, a.total, false, withPrice(price.key));
+      addBar(box, price.value + " " + price.currency + (price.old ? " " + t("was", { n: price.old }) : ""), price.ads, a.total, false, withPrice(price.key), holdText(price));
     });
     if (!a.prices.length) note(box, t("noPrices"));
     if (a.prices.length > 6) note(box, t("morePrices", { n: a.prices.length - 6 }));
 
     box = panel(t("offers"));
     a.offers.slice(0, 7).forEach(function (offer) {
-      addBar(box, OFFER_NAMES[offer.name], offer.ads, a.total, false, withOffer(offer.name));
+      addBar(box, OFFER_NAMES[offer.name], offer.ads, a.total, false, withOffer(offer.name), holdText(offer));
     });
     if (!a.offers.length) note(box, t("noOffers"));
 
@@ -1094,7 +1160,7 @@
     });
   }
 
-  function addChangeRows(title, rows, note, markStopped) {
+  function addChangeRows(title, rows, note, markStopped, running) {
     if (!rows.length) return;
     section(title, rows.length);
     if (note) ui.sheet.appendChild(el("p", "mld-note", note));
@@ -1104,7 +1170,7 @@
       var text = el("strong", "", item.text || t("noText"));
       text.dir = "auto";
       row.appendChild(text);
-      var ran = item.ran && !(markStopped && item.active) ? t(item.ran.exact ? "ranExact" : "ranAtLeast", { n: item.ran.days }) : "";
+      var ran = running ? t("longTitle", { n: item.ran ? item.ran.days : 30 }) : item.ran && !(markStopped && item.active) ? t(item.ran.exact ? "ranExact" : "ranAtLeast", { n: item.ran.days }) : "";
       var about = [item.start ? formatDate(item.start) : "", markStopped && !item.active ? t("stopped") : "", ran];
       row.appendChild(el("span", "", about.filter(Boolean).join(" · ")));
       row.addEventListener("click", function () {
@@ -1112,6 +1178,50 @@
       });
       ui.sheet.appendChild(row);
     });
+  }
+
+  /* why the page has no ads to show */
+  function nothingText() {
+    return diff.unreadable ? t("unreadable") : t("withheld", { count: diff.withheld });
+  }
+
+  function editText(row) {
+    var prices = row.prices, offers = row.offers;
+    var names = function (keys) { return keys.map(function (key) { return OFFER_NAMES[key] || key; }).join("، "); };
+    var a = prices.from.join("، "), b = prices.to.join("، ");
+    return [
+      a && b ? t("priceWas", { a: a, b: b }) : b ? t("priceNew", { b: b }) : a ? t("priceGone", { a: a }) : "",
+      offers.added.length ? t("offerNew", { b: names(offers.added) }) : "",
+      offers.removed.length ? t("offerGone", { a: names(offers.removed) }) : "",
+      row.landings.added.length || row.landings.removed.length ? t("landingChanged") : "",
+    ].filter(Boolean).join(" · ");
+  }
+
+  function addEditedRows(rows) {
+    if (!rows.length) return;
+    section(t("edited"), rows.length);
+    ui.sheet.appendChild(el("p", "mld-note", t("editedNote")));
+    rows.forEach(function (item) {
+      var row = el("button", "mld-row mld-row-edit");
+      row.type = "button";
+      var text = el("strong", "", item.text || t("noText"));
+      text.dir = "auto";
+      row.appendChild(text);
+      row.appendChild(el("span", "", editText(item)));
+      row.addEventListener("click", function () { openUrl(MLD.libraryUrl(item.id)); });
+      ui.sheet.appendChild(row);
+    });
+  }
+
+  /* a button that lights these ads in the page */
+  function addShowButton(title, rows) {
+    if (!rows.length) return;
+    var ids = {};
+    rows.forEach(function (row) { ids[row.id] = true; });
+    var show = ui.sheet.appendChild(el("div", "mld-mode"));
+    show.appendChild(cell(t("showFresh"), "changes", function () {
+      setPick(title, function (ad) { return Boolean(ids[ad.id]); });
+    }));
   }
 
   function formatDate(ms) {
@@ -1124,8 +1234,8 @@
 
   function showChanges(refresh) {
     var shape = diff
-      ? [diff.since, diff.sameFilters, diff.complete, diff.withheld, JSON.stringify(diff.wording)].concat(
-          [diff.fresh, diff.stopped, diff.missing].map(function (rows) {
+      ? [diff.since, diff.sameFilters, diff.complete, diff.ended, diff.withheld, diff.unreadable, JSON.stringify(diff.wording), JSON.stringify(diff.edited)].concat(
+          [diff.fresh, diff.stopped, diff.missing, diff.reached30].map(function (rows) {
             return rows.map(function (row) { return row.id + (row.ran ? ":" + row.ran.days + row.ran.exact : ""); }).join();
           })
         ).join("|")
@@ -1135,12 +1245,13 @@
     var scroll = refresh ? ui.sheet.scrollTop : 0;
     if (!diff || !diff.since) {
       openSheet(t("changes"), false, "changes");
-      var hidden = diff && diff.withheld !== null;
-      ui.sheet.appendChild(el("p", "mld-note mld-note-big", hidden ? t("withheld", { count: diff.withheld }) : t("firstVisit")));
+      var hidden = diff && (diff.withheld !== null || diff.unreadable);
+      ui.sheet.appendChild(el("p", "mld-note mld-note-big", hidden ? nothingText() : t("firstVisit")));
       return;
     }
     openSheet(t("since", { date: formatDate(diff.since) }), false, "changes");
-    if (diff.withheld !== null) ui.sheet.appendChild(el("p", "mld-note mld-note-big", t("withheld", { count: diff.withheld })));
+    var hiddenAds = diff.withheld !== null || diff.unreadable;
+    if (hiddenAds) ui.sheet.appendChild(el("p", "mld-note mld-note-big", nothingText()));
     var same = function (key) { return key; };
     var offerName = function (key) { return OFFER_NAMES[key] || key; };
     if (diff.comparable) {
@@ -1166,13 +1277,17 @@
         ui.sheet.appendChild(line);
       });
     }
+    addEditedRows(diff.edited);
+    addChangeRows(t("reached30"), diff.reached30, t("reached30Note"), false, true);
+    addShowButton(t("reached30"), diff.reached30);
     addChangeRows(t("stoppedNow"), diff.stopped);
-    addChangeRows(t(diff.complete ? "gone" : "missing"), diff.missing, diff.withheld !== null ? "" : t(diff.complete ? "goneNote" : "missingNote"));
+    var absent = diff.complete ? "gone" : diff.ended ? "unlisted" : "missing";
+    addChangeRows(t(absent), diff.missing, hiddenAds ? "" : t(absent + "Note", { n: results.ads, count: results.count }));
     if (!diff.sameFilters) ui.sheet.appendChild(el("p", "mld-note", t("otherFilters")));
-    else if (!diff.fresh.length && !diff.stopped.length && !diff.missing.length) {
+    else if (!hiddenAds && !diff.fresh.length && !diff.stopped.length && !diff.missing.length && !diff.edited.length && !diff.reached30.length) {
       ui.sheet.appendChild(el("p", "mld-note mld-note-big", t("noChanges")));
     }
-    if (!diff.comparable && diff.withheld === null) ui.sheet.appendChild(el("p", "mld-note", t("wordingStarts")));
+    if (!diff.comparable && !hiddenAds) ui.sheet.appendChild(el("p", "mld-note", t("wordingStarts")));
     ui.sheet.scrollTop = scroll;
   }
 
@@ -1248,9 +1363,10 @@
     ui.changeCount = ui.changes.appendChild(el("b", "mld-change-count"));
     ui.analysis = cell(t("analysis"), "analysis", function () {
       if (ui.view === "analysis") closeSheet();
+      /* a search has many advertisers: choose one first */
+      else if (!memoryFor) showAdvertisers();
       else showAnalysis(false);
     });
-    ui.analysis.hidden = true;
     ui.analysis.setAttribute("aria-expanded", "false");
     strip.appendChild(ui.analysis);
     strip.appendChild(ui.changes);
@@ -1270,20 +1386,6 @@
     );
     strip.appendChild(ui.all);
     bar.appendChild(strip);
-
-    var by = el("a", "mld-by");
-    by.href = "https://hazem2294.space/";
-    by.target = "_blank";
-    by.rel = "noopener";
-    by.dir = "ltr";
-    by.setAttribute("aria-label", "موقع المطوّر hazem2294.space");
-    by.appendChild(icon("code"));
-    by.appendChild(el("bdi", "", "hazem2294.space"));
-    /* keep Facebook's own link handler away from it */
-    by.addEventListener("click", function (event) {
-      event.stopPropagation();
-    });
-    bar.appendChild(by);
 
     bar.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !ui.sheet.hidden) {
@@ -1313,7 +1415,7 @@
     staleUntil = Date.now() + 4000;
     pageIds = {};
     sentIds = {};
-    results = { ads: 0, seen: {}, count: 0, more: null };
+    results = noResults();
     toolbars = {};
     pick = null;
     if (!busy) closeSheet();
@@ -1388,6 +1490,19 @@
     window.addEventListener("pagehide", saveMemory);
     /* a backup was restored: read it again instead of writing over it */
     chrome.storage.onChanged.addListener(function (changed) {
+      /* forgotten from the popup: this tab must not write it back */
+      var mine = memory && changed[memoryKey(memory.id)];
+      if (mine && !mine.newValue) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        memory = null;
+        diff = null;
+        freshIds = {};
+        setText(ui.changeCount, "");
+        if (ui.view === "changes") closeSheet();
+        scan();
+        return;
+      }
       if (!changed.mldRestored) return;
       clearTimeout(saveTimer);
       saveTimer = null;

@@ -98,3 +98,58 @@ header button:focus-visible { outline-color: var(--paper); }
 .by svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .by:hover bdi { text-decoration: underline; text-underline-offset: 3px; }
 .by:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+.filters { display: block; font-size: 13px; }
+#scopes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 12px; background: var(--paper); border-block-start: 1px solid var(--ink); }
+#scopes label { font-weight: 700; }
+#scopes span { color: var(--ink-2); }
+#scope { min-height: 42px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+#scope:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Folders and their report ---------- */
+#folders { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; }
+#folders button { min-height: 42px; padding: 0 14px; border: 1px solid var(--paper); border-radius: 0; background: none; color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; }
+#folders button:hover { background: var(--green-d); }
+#folders button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+#folders .new { border-style: dashed; }
+#folders button:focus-visible { outline-color: var(--paper); }
+
+#folder-form, #folder-bar, #folder-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 12px; background: var(--paper); border-block-start: 1px solid var(--ink); }
+#folder-form label { font-weight: 700; }
+#folder-form input { flex: 0 1 280px; min-height: 42px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: inherit; }
+#folder-form button, #folder-bar button { min-height: 42px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+#folder-form button:hover, #folder-bar button:hover { background: var(--shade); }
+#folder-form [type="submit"], #open-all { background: var(--green); color: #fff; }
+#folder-form [type="submit"]:hover, #open-all:hover { background: var(--green-d); }
+#folder-bar #open-all:disabled { background: var(--shade); color: var(--ink-2); cursor: default; }
+#open-hint { flex: 1 1 100%; margin: 0; color: var(--ink-2); }
+td select { max-width: 150px; min-height: 36px; border: 1px solid var(--rule); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+td select:focus-visible, #folder-form input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+#report { margin-top: 20px; padding: 20px; background: var(--paper); }
+#report h2 { margin: 0; font-size: 20px; }
+#report h3 { margin: 28px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 17px; }
+#report h4 { margin: 0; font-size: 15px; }
+#report h5 { margin: 12px 0 4px; font-size: 14px; }
+#report p { max-width: 75ch; margin: 4px 0; }
+#report .when, #report .more { color: var(--ink-2); }
+#report article { padding: 14px 0; }
+#report article + article { border-top: 1px solid var(--rule); }
+#report dl { display: flex; flex-wrap: wrap; margin: 16px 0 0; border: 1px solid var(--ink); }
+#report dl div { flex: 1 1 110px; padding: 10px 14px; border-inline-end: 1px solid var(--rule); }
+#report dt { color: var(--ink-2); }
+#report dd { display: inline-block; margin: 0; font-size: 22px; font-weight: 700; }
+#report [data-long] { padding: 0 6px; background: var(--yellow); color: var(--ink); }
+#report li { display: flex; flex-wrap: wrap; column-gap: 12px; padding: 4px 0; }
+#report li a { max-width: 60ch; color: inherit; font-weight: 600; text-underline-offset: 3px; }
+#report li a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#report li span { color: var(--ink-2); }
+#report .wrap { overflow-x: auto; }
+#report table { min-width: 560px; }
+#report tbody th { min-width: 110px; font-weight: 700; }
+
+/* ---------- The ad's own words next to a price ---------- */
+.quote { display: block; max-width: 44ch; padding: 3px 0; color: var(--ink-2); text-underline-offset: 3px; }
+.quote:hover { color: var(--ink); }
+.quote:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+summary { padding: 4px 0; color: var(--ink); font-weight: 600; cursor: pointer; }

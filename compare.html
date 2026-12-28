@@ -15,8 +15,23 @@
       <input id="file" type="file" accept=".json,application/json" hidden />
     </header>
     <p id="status" role="status" hidden></p>
+    <nav id="folders" aria-label="الفولدرات" hidden></nav>
     <main>
+      <form id="folder-form" hidden>
+        <label for="folder-name">اسم الفولدر</label>
+        <input id="folder-name" type="text" maxlength="60" autocomplete="off" />
+        <button type="submit">احفظ</button>
+        <button id="folder-cancel" type="button">إلغاء</button>
+      </form>
+      <div id="folder-bar" hidden>
+        <button id="open-all" type="button"></button>
+        <button id="rename" type="button">غيّر الاسم</button>
+        <button id="remove" type="button"></button>
+        <p id="open-hint"></p>
+      </div>
+      <p id="folder-empty" hidden>الفولدر ده فاضي. ارجع لـ «كل المنافسين»، واختار اسم الفولدر من عمود «الفولدر» قدام كل منافس.</p>
       <p id="empty" hidden>لسه مفيش منافسين محفوظين. افتح صفحة معلن في مكتبة الإعلانات وانزل فيها شوية، وهيظهر هنا.</p>
+      <p id="scopes" hidden><label for="scope">الفلاتر</label> <select id="scope"></select> <span id="mixed">المعلنين دول محفوظين بفلاتر مختلفة. عشان المقارنة تبقى عادلة، اختار فلاتر واحدة.</span></p>
       <div id="scroller" hidden>
         <table>
           <thead>
@@ -28,12 +43,14 @@
               <th scope="col">الأسعار المكتوبة</th>
               <th scope="col">بيبيع بإيه</th>
               <th scope="col">آخر زيارة</th>
+              <th scope="col">الفولدر</th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
       <p id="note" hidden>الأرقام من الإعلانات اللي ظهرت قدامك في آخر زيارة، مش كل إعلانات المعلن. الرقم اللي جنب السعر أو العرض هو عدد الإعلانات الشغالة المكتوب فيها.</p>
+      <section id="report" aria-labelledby="report-title" hidden></section>
     </main>
     <footer>
       <p>الذاكرة محفوظة جوه المتصفح ده بس. «احفظ نسخة» بينزّلها ملف في فولدر MetaAdLibrary جوه التنزيلات. «رجّع نسخة» بيضيف اللي في الملف على الموجود، ومابيمسحش حاجة.</p>
@@ -42,6 +59,7 @@
     <script src="shared.js"></script>
     <script src="insights.js"></script>
     <script src="analysis.js"></script>
+    <script src="report.js"></script>
     <script src="compare.js"></script>
   </body>
 </html>

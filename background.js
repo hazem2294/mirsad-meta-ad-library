@@ -1,5 +1,5 @@
-/* global MLD, chrome */
-importScripts("shared.js");
+/* global MLD, MLDInsights, chrome */
+importScripts("shared.js", "insights.js");
 
 var RECENT_KEY = "mldRecent";
 var RECENT_LIMIT = 20;
@@ -40,6 +40,24 @@ async function rememberDownload(entry) {
   });
   if (recent.length > RECENT_LIMIT) recent = recent.slice(0, RECENT_LIMIT);
   await chrome.storage.local.set({ mldRecent: recent });
+}
+
+/* Every tab saves through here, one at a time and onto what is stored now, so that two tabs
+   on one advertiser do not wipe each other's ads. */
+var saves = Promise.resolve();
+function saveMemory(message) {
+  var mine = message.memory;
+  if (!mine || !/^\d+$/.test(mine.id) || !mine.cur || !mine.ads) return Promise.resolve({ ok: false, error: "Bad memory" });
+  var key = "mem:" + mine.id;
+  var task = saves.then(async function () {
+    var stored = await chrome.storage.local.get(key);
+    var patch = {};
+    patch[key] = MLDInsights.mergeMemory(stored[key], mine, true);
+    await chrome.storage.local.set(patch);
+    return { ok: true };
+  });
+  saves = task.catch(function () {});
+  return task;
 }
 
 function isAllowedMediaUrl(rawUrl) {
@@ -107,6 +125,19 @@ async function downloadMedia(message) {
   return { ok: true, downloadId: downloadId, filename: filename };
 }
 
+/* How the started files ended. A link Meta has expired starts like any other, then fails. */
+async function checkDownloads(message) {
+  var out = { ok: true, running: 0, failed: 0 };
+  var ids = Array.isArray(message.ids) ? message.ids : [];
+  for (var i = 0; i < ids.length; i++) {
+    var item = (await chrome.downloads.search({ id: ids[i] }))[0];
+    if (!item || item.byExtensionId !== chrome.runtime.id) continue;
+    if (item.state === "in_progress") out.running += 1;
+    else if (item.state === "interrupted" && !/^USER_/.test(item.error || "")) out.failed += 1;
+  }
+  return out;
+}
+
 /* The file is made in our own page; naming it here keeps other extensions from renaming it. */
 async function downloadBackup(message) {
   if (String(message.url).indexOf("blob:" + chrome.runtime.getURL("")) !== 0) return { ok: false, error: "Not our file" };
@@ -121,7 +152,7 @@ async function openCompare() {
 
 async function downloadCsv(message) {
   var csv = message.csv || MLD.adsToCsv(message.ads || []);
-  var filename = message.filename || "ad-library-export.csv";
+  var filename = MLD.sanitizeFilename(message.filename || "ad-library-export.csv");
   var dataUrl = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
   var downloadId = await startDownload(dataUrl, "MetaAdLibrary/" + filename);
   return { ok: true, downloadId: downloadId };
@@ -131,6 +162,8 @@ chrome.runtime.onMessage.addListener(function (message, _sender, sendResponse) {
   if (!message || !message.type) return;
   var task;
   if (message.type === "mld-download") task = downloadMedia(message);
+  else if (message.type === "mld-check") task = checkDownloads(message);
+  else if (message.type === "mld-save") task = saveMemory(message);
   else if (message.type === "mld-csv") task = downloadCsv(message);
   else if (message.type === "mld-backup") task = downloadBackup(message);
   else if (message.type === "mld-compare") task = openCompare();

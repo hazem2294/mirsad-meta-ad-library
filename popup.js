@@ -1,10 +1,11 @@
 (function () {
   var words = {
     open: "افتح مكتبة الإعلانات",
-    compare: "قارن المنافسين · نسخة احتياطية",
+    compare: "المنافسين والفولدرات · نسخة احتياطية",
     recent: "آخر التنزيلات",
     followed: "معلنين فتحت صفحتهم",
     forget: "امسح ذاكرة {name}",
+    sure: "تمسحه؟",
     empty: "لسه مفيش تنزيلات. افتح المكتبة واضغط تنزيل على أي إعلان.",
     legend: "إعلان شغال من 30 يوم أو أكتر",
     folder: "الملفات بتنزل في فولدر MetaAdLibrary جوه التنزيلات",
@@ -74,10 +75,7 @@
         open.appendChild(when);
         /* same filters as last time, so the comparison is fair */
         open.addEventListener("click", function () {
-          var query = new URLSearchParams(item.cur.filters);
-          query.set("view_all_page_id", item.id);
-          query.set("search_type", "page");
-          chrome.tabs.create({ url: "https://www.facebook.com/ads/library/?" + query.toString() });
+          chrome.tabs.create({ url: MLDInsights.advertiserUrl(item.id, item.cur.filters) });
         });
         var forget = document.createElement("button");
         forget.type = "button";
@@ -85,7 +83,18 @@
         forget.title = words.forget.replace("{name}", label);
         forget.setAttribute("aria-label", forget.title);
         forget.appendChild(closeIcon());
+        /* months of memory go with it, so the first press only asks */
         forget.addEventListener("click", function () {
+          if (!forget.dataset.sure) {
+            forget.dataset.sure = "1";
+            forget.textContent = words.sure;
+            setTimeout(function () {
+              delete forget.dataset.sure;
+              forget.textContent = "";
+              forget.appendChild(closeIcon());
+            }, 4000);
+            return;
+          }
           chrome.storage.local.remove("mem:" + item.id, showAdvertisers);
         });
         row.appendChild(open);

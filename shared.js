@@ -251,7 +251,6 @@ var MLD = (function () {
     var title = cleanCopy(snapshot.title || snapshot.headline || "");
     var description = cleanCopy(first(snapshot.link_description, snapshot.description, ""));
     var caption = textFrom(snapshot.caption);
-    if (!body && caption) body = caption;
     if (description && (description === body || description === title)) description = "";
     var cta = humanizeCta(snapshot.cta_text || snapshot.ctaText || "");
     if (!cta && snapshot.cta_type && snapshot.cta_type !== "UNKNOWN" && snapshot.cta_type !== "NO_BUTTON") {
@@ -266,6 +265,7 @@ var MLD = (function () {
       if (!cta) cta = humanizeCta(card.cta_text || card.cta_type || "");
       if (!link) link = first(card.link_url, card.linkUrl, "");
     }
+    if (!body && caption) body = caption;
     if (description && (description === body || description === title)) description = "";
     return {
       body: body,
@@ -386,10 +386,13 @@ var MLD = (function () {
     return id ? "https://www.facebook.com/ads/library/?id=" + encodeURIComponent(id) : "";
   }
 
-  function pageAdsUrl(pageId, pageName) {
+  /* search: the address in use, so that the country and status chosen there stay */
+  function pageAdsUrl(pageId, pageName, search) {
     if (pageId) {
+      var now = new URLSearchParams(search || "");
       return (
-        "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&view_all_page_id=" +
+        "https://www.facebook.com/ads/library/?active_status=" + encodeURIComponent(now.get("active_status") || "all") +
+        "&ad_type=all&country=" + encodeURIComponent(now.get("country") || "ALL") + "&view_all_page_id=" +
         encodeURIComponent(pageId) +
         "&search_type=page"
       );
@@ -681,6 +684,10 @@ var MLD = (function () {
         collectAds(list).forEach(function (ad) {
           if (out.ids.indexOf(ad.id) === -1) out.ids.push(ad.id);
         });
+        /* said only when something is off: no total, or results we could not read an ad from */
+        if (list.count == null || list.count === "" || !isFinite(Number(list.count))) out.counted = false;
+        else delete out.counted;
+        if (Array.isArray(list.edges) && list.edges.length && !collectAds(list).length) out.unread = true;
         if (Number(list.count) > 0) out.count = Number(list.count);
         if (list.page_info && typeof list.page_info.has_next_page === "boolean") out.more = list.page_info.has_next_page;
         return;
@@ -697,6 +704,17 @@ var MLD = (function () {
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
     return s;
+  }
+
+  /* Meta did not always say when a stopped ad ended: that is unknown, not zero days */
+  function knownDays(ad) {
+    return Boolean(toMs(ad.startDate)) && (ad.status !== "Inactive" || Boolean(toMs(ad.endDate)));
+  }
+
+  function csvName(ads, now) {
+    var one = ads.length && ads.every(function (ad) { return ad.pageId === ads[0].pageId && ad.pageName === ads[0].pageName; });
+    var name = one ? sanitizeFilename(ads[0].pageName).slice(0, 45) : "ad-library";
+    return cleanName(name) + "_" + new Intl.DateTimeFormat("en-CA").format(now) + ".csv";
   }
 
   function adsToCsv(ads) {
@@ -734,7 +752,7 @@ var MLD = (function () {
           ad.pageName,
           ad.pageId,
           ad.id,
-          ad.days,
+          knownDays(ad) ? ad.days : "",
           ad.isWinner ? "أيوه" : "لأ",
           { Active: "نشط", Inactive: "واقف" }[ad.status] || "",
           startDateIso(ad.startDate),
@@ -764,13 +782,17 @@ var MLD = (function () {
     });
     var top = ranked[0] || null;
     var totalDays = 0;
+    var counted = 0;
     var video = 0;
     var image = 0;
     var mixed = 0;
     var winners = 0;
     for (var i = 0; i < list.length; i++) {
       var ad = list[i];
-      totalDays += ad.days || 0;
+      if (knownDays(ad)) {
+        totalDays += ad.days || 0;
+        counted += 1;
+      }
       if (ad.isWinner) winners += 1;
       var kinds = {};
       var media = ad.media || [];
@@ -784,7 +806,7 @@ var MLD = (function () {
       pageId: pageId,
       adCount: list.length,
       topCreative: top,
-      avgRuntime: list.length ? Math.round((totalDays / list.length) * 10) / 10 : 0,
+      avgRuntime: counted ? Math.round((totalDays / counted) * 10) / 10 : 0,
       video: video,
       image: image,
       mixed: mixed,
@@ -816,8 +838,13 @@ var MLD = (function () {
     return groups;
   }
 
+  /* The browser refuses a whole file over one hidden mark, half an emoji, or a leading dot. */
+  function cleanName(name) {
+    return String(name).replace(/\p{C}/gu, "").replace(/^[.~_\s]+/, "") || "ad";
+  }
+
   function sanitizeFilename(name) {
-    var cleaned = String(name || "ad")
+    var cleaned = cleanName(name || "ad")
       .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "")
       .replace(/\s+/g, "_")
       .replace(/_+/g, "_")
@@ -835,7 +862,7 @@ var MLD = (function () {
         cleaned = cleaned.slice(0, 80).replace(/_+$/g, "");
       }
     }
-    return cleaned || "ad";
+    return cleanName(cleaned);
   }
 
   function extensionFor(media) {
@@ -854,7 +881,7 @@ var MLD = (function () {
 
   function filenameFor(ad, media, index) {
     var ext = extensionFor(media);
-    var page = sanitizeFilename(ad.pageName || "ad").slice(0, 45).replace(/_+$/g, "") || "ad";
+    var page = cleanName(sanitizeFilename(ad.pageName || "ad").slice(0, 45)).replace(/_+$/g, "") || "ad";
     var id = sanitizeFilename(ad.id || "unknown");
     var card = media && media.card ? "_card" + media.card : "";
     var extra = index > 0 && !card ? "_" + (index + 1) : "";
@@ -1030,9 +1057,12 @@ var MLD = (function () {
       media = (current.media || []).slice();
       var existing = {};
       var i;
-      for (i = 0; i < media.length; i++) existing[mediaKey(media[i].url)] = true;
+      for (i = 0; i < media.length; i++) existing[mediaKey(media[i].url)] = i + 1;
       var nextMedia = incoming.media || [];
       for (i = 0; i < nextMedia.length; i++) {
+        /* same file under a newer signature: the old link stops working after a few days */
+        var at = nextMedia[i].url && existing[mediaKey(nextMedia[i].url)];
+        if (at) media[at - 1] = Object.assign({}, media[at - 1], nextMedia[i]);
         if (nextMedia[i].url && !existing[mediaKey(nextMedia[i].url)]) media.push(nextMedia[i]);
       }
       start = current.startDate || incoming.startDate;
@@ -1099,6 +1129,7 @@ var MLD = (function () {
     searchFromPayload: searchFromPayload,
     csvEscape: csvEscape,
     adsToCsv: adsToCsv,
+    csvName: csvName,
     advertiserPlaybook: advertiserPlaybook,
     groupByAdvertiser: groupByAdvertiser,
     sanitizeFilename: sanitizeFilename,
